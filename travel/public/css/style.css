@@ -1,0 +1,218 @@
+/* 1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ И СБРОС */
+:root {
+    --primary: #007bff;
+    --primary-hover: #0056b3;
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --radius: 16px;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-top: 90px;
+}
+
+a { text-decoration: none; transition: 0.2s; }
+
+/* 2. ШАПКА */
+.glass-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -1px;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: 20px;
+}
+
+.nav-link:hover { color: var(--primary); }
+
+/* 3. КОНТЕЙНЕР */
+.main-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 4. КАРТОЧКИ */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid #f0f0f0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+.loc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    background: #ebf5ff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat-item {
+    background: #f8fafc;
+    padding: 10px 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-value { color: var(--primary); font-weight: 800; }
+
+/* 5. АВТОРИЗАЦИЯ */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 0;
+}
+
+.auth-container {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* 6. ИНПУТЫ И КНОПКИ (ГЛОБАЛЬНЫЕ) */
+input, textarea, select {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+}
+
+/* Глобальный стиль для больших кнопок (вход, регистрация, сохранение) */
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 7. СПЕЦИФИЧЕСКИЙ БЛОК КОММЕНТАРИЕВ (ФИКС) */
+.comment-section {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.comment-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* Перебиваем глобальный width: 100% для инпута в комментариях */
+.comment-input {
+    flex: 1; 
+    width: auto;
+    margin-bottom: 0; /* Убираем нижний отступ, чтобы было в линию с кнопкой */
+    border-radius: 25px;
+}
+
+/* Перебиваем глобальный width: 100% для кнопки-стрелки */
+.comment-submit.comment-submit { /* Двойной класс для приоритета */
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.comment-item {
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.comment-user {
+    font-weight: 800;
+    color: var(--primary);
+    margin-right: 5px;
+}
